@@ -23,10 +23,6 @@ import org.springframework.test.context.junit.jupiter.SpringJUnitConfig;
 
 import gr.hua.dit.mycitygov.core.service.StatisticsService;
 
-/**
- * Ελέγχει τα @PreAuthorize του StatisticsController: μόνο ο ρόλο INTEGRATION_READ
- * έχει πρόσβαση στα στατιστικά. Χρησιμοποιεί μικρό Spring context (χωρίς βάση).
- */
 @SpringJUnitConfig(StatisticsSecurityTest.TestConfig.class)
 class StatisticsSecurityTest {
 
@@ -52,7 +48,6 @@ class StatisticsSecurityTest {
         SecurityContextHolder.clearContext();
     }
 
-    /** Όπως κάνει το JwtAuthFilter: ο ρόλος "X" γίνεται authority "ROLE_X". */
     private void authenticateWithRoles(String... roles) {
         List<GrantedAuthority> authorities = Arrays.stream(roles)
                 .map(role -> (GrantedAuthority) new SimpleGrantedAuthority("ROLE_" + role))

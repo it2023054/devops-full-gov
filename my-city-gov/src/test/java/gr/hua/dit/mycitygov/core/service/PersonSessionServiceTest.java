@@ -14,7 +14,6 @@ import gr.hua.dit.mycitygov.core.service.model.Person;
 import gr.hua.dit.mycitygov.core.service.model.PersonType;
 
 class PersonSessionServiceTest {
-
     private PersonSessionService service;
 
     @BeforeEach
@@ -23,8 +22,7 @@ class PersonSessionServiceTest {
     }
 
     private Person person(PersonType type) {
-        return new Person("123456789", "01019012345", "Maria", "Papadopoulou",
-                "6912345678", type, Set.of());
+        return new Person("123456789", "01019012345", "Maria", "Papadopoulou", "6912345678", type, Set.of());
     }
 
     @Test

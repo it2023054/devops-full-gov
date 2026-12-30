@@ -34,7 +34,6 @@ class PersonRepositoryTest extends AbstractPostgresRepositoryTest {
         return new Person(afm, amka, "Maria", "Papadopoulou", "6912345678", type, services);
     }
 
-    /** Γράφει στη βάση και καθαρίζει την cache, ώστε το επόμενο find να διαβάσει από το Postgres. */
     private void flushAndClear() {
         entityManager.flush();
         entityManager.clear();
@@ -75,9 +74,8 @@ class PersonRepositoryTest extends AbstractPostgresRepositoryTest {
         personRepository.save(person("333333333", "03039012345", PersonType.CITIZEN, Set.of()));
         flushAndClear();
 
-        assertThrows(DataIntegrityViolationException.class, () ->
-                personRepository.saveAndFlush(
-                        person("444444444", "03039012345", PersonType.CITIZEN, Set.of())));
+        assertThrows(DataIntegrityViolationException.class, () -> personRepository.saveAndFlush(
+                person("444444444", "03039012345", PersonType.CITIZEN, Set.of())));
     }
 
     @Test

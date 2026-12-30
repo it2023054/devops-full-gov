@@ -17,7 +17,6 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 
 class JwtAuthFilterTest {
-
     private static final String SECRET = "test-secret-test-secret-test-secret-123";
     private static final String PROTECTED_PATH = "/api/v1/statistics/requests";
 

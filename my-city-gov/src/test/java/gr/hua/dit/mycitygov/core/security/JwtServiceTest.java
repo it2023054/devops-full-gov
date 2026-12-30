@@ -11,8 +11,6 @@ import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.JwtException;
 
 class JwtServiceTest {
-
-    // At least 32 bytes are required for HS256. Test-only value, not a real secret.
     private static final String SECRET = "test-secret-test-secret-test-secret-123";
 
     private JwtService service(String secret, String issuer, String audience, long ttlMinutes) {
@@ -36,7 +34,7 @@ class JwtServiceTest {
         JwtService jwt = service(SECRET, "issuer", "audience", 60L);
         String token = jwt.issue("client01", List.of("ROLE_A"));
 
-        String tampered = token.substring(0, token.length() - 2) + "xx";
+        String tampered = "xx" + token.substring(2);
 
         assertThrows(JwtException.class, () -> jwt.parse(tampered));
     }
