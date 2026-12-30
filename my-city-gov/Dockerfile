@@ -1,4 +1,4 @@
-FROM eclipse-temurin:25-jdk-alpine AS build
+FROM eclipse-temurin:25-jdk-alpine AS base
 WORKDIR /build
 
 COPY pom.xml .
@@ -8,6 +8,11 @@ RUN chmod +x mvnw
 RUN ./mvnw -B dependency:go-offline
 
 COPY src ./src
+
+FROM base AS test
+RUN ./mvnw -B test
+
+FROM base AS build
 RUN ./mvnw -B package -DskipTests
 
 FROM eclipse-temurin:25-jre-alpine
