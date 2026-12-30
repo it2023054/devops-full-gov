@@ -1,0 +1,41 @@
+- name: Install Jenkins
+  hosts: all
+  become: true
+  tasks:
+    - name: Install prerequisites
+      ansible.builtin.apt:
+        name:
+          - ca-certificates
+          - python3-debian
+          - fontconfig
+          - openjdk-25-jre
+        state: present
+        update_cache: true
+
+    - name: Add Jenkins LTS repository
+      ansible.builtin.deb822_repository:
+        name: jenkins
+        types: deb
+        uris: https://pkg.jenkins.io/debian-stable
+        suites: binary/
+        signed_by: https://pkg.jenkins.io/debian-stable/jenkins.io-2026.key
+
+    - name: Install Jenkins
+      ansible.builtin.apt:
+        name:
+          - jenkins
+        state: present
+        update_cache: true
+
+    - name: Allow Jenkins to use Docker
+      ansible.builtin.user:
+        name: jenkins
+        groups: docker
+        append: true
+      register: jenkins_group
+
+    - name: Start Jenkins (restart if its groups changed)
+      ansible.builtin.service:
+        name: jenkins
+        state: '{{ ''restarted'' if jenkins_group.changed else ''started'' }}'
+        enabled: true
