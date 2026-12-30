@@ -1,6 +1,10 @@
 pipeline {
     agent any
 
+    options {
+        disableConcurrentBuilds()
+    }
+
     parameters {
         booleanParam(name: 'BUILD_ALL', defaultValue: false, description: 'Build every service')
     }
@@ -29,6 +33,11 @@ pipeline {
                     }
                 }
                 stages {
+                    stage('Test') {
+                        steps {
+                            sh 'docker build --target test "$SERVICE"'
+                        }
+                    }
                     stage('Build image') {
                         steps {
                             sh 'docker build -t "$REGISTRY/$IMAGE_OWNER/$SERVICE:$GIT_COMMIT" "$SERVICE"'
