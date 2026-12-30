@@ -23,7 +23,6 @@ import jakarta.persistence.EntityManager;
         "spring.jpa.hibernate.ddl-auto=create-drop"
 })
 class AppointmentRepositoryTest extends AbstractPostgresRepositoryTest {
-
     private static final LocalDateTime NINE = LocalDateTime.of(2027, 2, 1, 9, 0);
     private static final LocalDateTime TEN = LocalDateTime.of(2027, 2, 1, 10, 0);
 

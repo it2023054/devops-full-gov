@@ -24,12 +24,7 @@ import gr.hua.dit.mycitygov.core.service.StorageService;
 import gr.hua.dit.mycitygov.core.service.model.Person;
 import gr.hua.dit.mycitygov.core.service.model.PersonType;
 
-/**
- * Ελέγχει ότι κάθε ρόλος (ADMIN / EMPLOYEE / CITIZEN) μπαίνει ΜΟΝΟ στο δικό του
- * τμήμα της εφαρμογής. Οι controllers ελέγχουν τον ρόλο στη μέθοδο checkLogin().
- */
 class UiRoleAccessTest {
-
     private PersonSessionService session;
     private AdminController adminController;
     private CitizenController citizenController;
@@ -44,8 +39,7 @@ class UiRoleAccessTest {
     }
 
     private void loginAs(PersonType type) {
-        Person person = new Person("123456789", "01019012345", "Maria", "Papadopoulou",
-                "6912345678", type, Set.of());
+        Person person = new Person("123456789", "01019012345", "Maria", "Papadopoulou", "6912345678", type, Set.of());
         when(session.getLoggedInPerson()).thenReturn(person);
     }
 
